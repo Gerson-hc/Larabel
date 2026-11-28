@@ -22,11 +22,11 @@
     </style>
 </head>
 <body>
-    <header class="encabezado">
+    <header class="encabezado" style="justify-content: space-between;">
         <a href="{{ route('inicio') }}" class="enlacelogo">
             <img src="{{ asset('Imagenes/logo_sin_fondo.png') }}" alt="Feriapp" style="height: 70px; width: auto; display: block;">
         </a>
-        <nav class="navegacion">
+        <nav class="navegacion" style="display: flex; gap: 18px;">
             <a href="{{ route('inicio') }}" class="enlacenav">inicio</a>
             <a href="{{ route('catalogo') }}" class="enlacenav">catálogo</a>
             @auth
@@ -54,7 +54,7 @@
             <select id="flocal">
                 <option value="">todos los locales</option>
                 @foreach($locales as $loc)
-                    <option value="{{ $loc->id_local }}">{{ $loc->codigo_local }} · {{ $loc->nombre }}</option>
+                    <option value="{{ $loc->id_local }}">Local #{{ $loc->id_local }} · {{ $loc->nombre }}</option>
                 @endforeach
             </select>
         </div>
@@ -65,15 +65,38 @@
                     $cant = $p->inventario->cantidad_disponible ?? 0;
                     $min = $p->inventario->stock_minimo ?? 5;
                     $nombreLower = mb_strtolower($p->nombre);
-                    // Asignación automática de foto libre de derechos en public/Imagenes/productos/
+
+                    // Mapeo completo hacia public/Imagenes/productos/<archivo>.jpg
+                    $mapaImagenes = [
+                        'productos/banano.jpg'     => ['banano', 'platano', 'plátano'],
+                        'productos/mango.jpg'      => ['mango'],
+                        'productos/mora.jpg'       => ['mora'],
+                        'productos/tomate.jpg'     => ['tomate'],
+                        'productos/cebolla.jpg'    => ['cebolla'],
+                        'productos/papa.jpg'       => ['papa'],
+                        'productos/cilantro.jpg'   => ['cilantro'],
+                        'productos/queso.jpg'      => ['queso'],
+                        'productos/zanahoria.jpg'  => ['zanahoria'],
+                        'productos/aguacate.jpg'   => ['aguacate'],
+                        'productos/fresa.jpg'      => ['fresa'],
+                        'productos/naranja.jpg'    => ['naranja'],
+                        'productos/limon.jpg'      => ['limon', 'limón'],
+                        'productos/arveja.jpg'     => ['arveja'],
+                        'productos/habichuela.jpg' => ['habichuela'],
+                        'productos/yuca.jpg'       => ['yuca'],
+                        'productos/perejil.jpg'    => ['perejil'],
+                        'productos/leche.jpg'      => ['leche'],
+                    ];
+
                     $foto = 'plaza.jpg';
-                    if (str_contains($nombreLower, 'tomate')) $foto = 'productos/tomate.jpg';
-                    elseif (str_contains($nombreLower, 'papa')) $foto = 'productos/papa.jpg';
-                    elseif (str_contains($nombreLower, 'zanahoria')) $foto = 'productos/zanahoria.jpg';
-                    elseif (str_contains($nombreLower, 'platano') || str_contains($nombreLower, 'plátano')) $foto = 'productos/platano.jpg';
-                    elseif (str_contains($nombreLower, 'cebolla')) $foto = 'productos/cebolla.jpg';
-                    elseif (str_contains($nombreLower, 'queso')) $foto = 'productos/queso.jpg';
-                    elseif (str_contains($nombreLower, 'cilantro')) $foto = 'productos/cilantro.jpg';
+                    foreach ($mapaImagenes as $rutaRelativa => $palabras) {
+                        foreach ($palabras as $palabra) {
+                            if (str_contains($nombreLower, $palabra)) {
+                                $foto = $rutaRelativa;
+                                break 2;
+                            }
+                        }
+                    }
                 @endphp
                 <article class="prod item-prod"
                          data-nombre="{{ mb_strtolower($p->nombre) }}"
@@ -84,7 +107,7 @@
                          alt="{{ $p->nombre }}">
                     <h3>{{ $p->nombre }}</h3>
                     <p class="meta">
-                        {{ $p->local->nombre ?? 'Local' }} ({{ $p->local->codigo_local ?? 'S/N' }})<br>
+                        {{ $p->local->nombre ?? 'Local' }} · Local #{{ $p->local->id_local ?? '' }}<br>
                         Categoría: {{ $p->categoria->nombre ?? 'General' }}
                     </p>
                     <p>

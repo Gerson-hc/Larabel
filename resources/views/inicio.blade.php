@@ -20,39 +20,37 @@
         .cta .botonaccion { display: inline-block; font-size: var(--text-lg); padding: 16px 40px; }
         .hero-cta { margin-top: var(--space-2); padding: 10px var(--space-3); border: 2px solid #fff; border-radius: var(--radius-pill); background: transparent; color: #fff; font-weight: bold; text-decoration: none; text-align: center; transition: background-color .25s ease, color .25s ease; }
         .hero-cta:hover, .hero-cta:focus-visible { background: #fff; color: var(--color-primary); }
-        .nav-auth-btns { display: flex; gap: 10px; align-items: center; }
-        .btn-nav-login { padding: 8px 16px; border: 2px solid var(--color-primary); color: var(--color-primary); border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
-        .btn-nav-reg { padding: 8px 16px; background: var(--color-primary); color: #fff; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; border: none; cursor: pointer; }
+        .nav-auth-btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .btn-nav-login { padding: 8px 16px; border: 2px solid #fff; color: #fff; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
+        .btn-nav-login:hover { background: #fff; color: var(--color-primary); }
+        .btn-nav-reg { padding: 8px 16px; background: #fff; color: var(--color-primary); border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; border: 2px solid #fff; cursor: pointer; white-space: nowrap; transition: opacity .2s ease; }
+        .btn-nav-reg:hover { opacity: 0.9; }
         @media (max-width: 600px) { .seccionhero { padding: 0 var(--space-2); } .hero-cta { width: 100%; max-width: 600px; } }
     </style>
 </head>
 <body>
 
-    <header class="encabezado">
+    <header class="encabezado" style="justify-content: space-between;">
         <a href="{{ route('inicio') }}" class="enlacelogo">
             <img src="{{ asset('Imagenes/3d.jpg') }}" alt="Feriapp" style="height: 85px; width: auto; display: block;">
         </a>
 
-        <nav class="navegacion">
-            <a href="{{ route('catalogo') }}" class="enlacenav">catálogo</a>
-            @auth
-                <a href="{{ route('productos.index') }}" class="enlacenav">gestionar inventario</a>
-                <a href="{{ route('productos.pdf') }}" class="enlacenav">reporte PDF</a>
-            @endauth
-        </nav>
-
-        <div class="contenedornaviconos">
+        <div class="contenedornaviconos" style="display: flex; align-items: center; gap: 16px;">
             @guest
                 <div class="nav-auth-btns">
                     <a href="{{ route('login') }}" class="btn-nav-login">iniciar sesión</a>
                     <a href="{{ route('register') }}" class="btn-nav-reg">registrarse</a>
                 </div>
             @else
+                <nav class="navegacion" style="display: flex; gap: 16px;">
+                    <a href="{{ route('catalogo') }}" class="enlacenav">catálogo</a>
+                    <a href="{{ route('productos.index') }}" class="enlacenav">gestionar inventario</a>
+                    <a href="{{ route('productos.pdf') }}" class="enlacenav">reporte PDF</a>
+                </nav>
                 <div class="nav-auth-btns">
-                    <a href="{{ route('productos.index') }}" class="btn-nav-login">mi panel ({{ Auth::user()->nombres }})</a>
                     <form method="POST" action="{{ route('logout') }}" style="margin:0;">
                         @csrf
-                        <button type="submit" class="btn-nav-reg" style="background:#d90429;">salir</button>
+                        <button type="submit" class="btn-nav-reg" style="background:#d90429; border-color:#d90429; color:#fff;">salir ({{ Auth::user()->nombres }})</button>
                     </form>
                 </div>
             @endguest
@@ -123,7 +121,6 @@
     </section>
 
     <script>
-        // Carrusel automático de fondo del hero
         document.addEventListener('DOMContentLoaded', () => {
             const fondos = document.querySelectorAll('.hero-bg');
             if (fondos.length > 1) {

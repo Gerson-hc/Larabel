@@ -14,10 +14,11 @@ Route::get('/', function () {
 
 // Catálogo público conectado a MySQL
 Route::get('/catalogo', function () {
-    $productos = Producto::with(['categoria', 'local.plaza', 'inventario'])
+    $productos = Producto::with(['categoria', 'local', 'inventario'])
         ->where('activo', 1)
         ->get();
-    $categorias = Categoria::all();$locales = LocalComercial::with('plaza')->get();
+    $categorias = Categoria::all();
+    $locales = LocalComercial::all();
     return view('catalogo', compact('productos', 'categorias', 'locales'));
 })->name('catalogo');
 
