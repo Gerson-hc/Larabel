@@ -12,12 +12,15 @@ class LocalComercial extends Model
 
     protected $fillable = [
         'id_plaza',
-        'id_productor',
-        'codigo',
+        'id_usuario',
         'nombre',
+        'numero_puesto',
         'descripcion',
-        'pos_x',
-        'pos_y',
-        'estado',
+        'activo',
     ];
+
+    public function vendedor()
+    {
+        return $this->belongsTo(User::class, 'id_usuario', 'id_usuario');
+    }
 }

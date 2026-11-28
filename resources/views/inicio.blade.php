@@ -10,12 +10,10 @@
         .titulo-seccion { text-align: center; color: var(--color-primary); font-size: var(--text-2xl); margin-bottom: var(--space-1); }
         .sub-seccion { text-align: center; color: var(--color-text-muted); margin-bottom: var(--space-3); }
         
-        /* Chips rápidos en el Hero */
         .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; position: relative; z-index: 2; }
         .hero-chip { padding: 6px 14px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; font-size: 0.85rem; text-decoration: none; transition: background-color .2s ease, transform .2s ease; }
         .hero-chip:hover { background: #fff; color: var(--color-primary); transform: translateY(-1px); }
 
-        /* Sección Cómo Funciona */
         .como-funciona { max-width: 1020px; margin: 0 auto; padding: var(--space-4) var(--space-3) var(--space-2); }
         .pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-3); }
         .paso { background: var(--color-surface); border: 1px solid rgba(0, 0, 0, 0.05); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 24px 20px; text-align: left; position: relative; transition: transform .2s ease, box-shadow .2s ease; }
@@ -26,21 +24,17 @@
         .paso h3 { color: var(--color-primary); font-size: 1.1rem; margin: 0 0 6px; }
         .paso p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; margin: 0; }
 
-        /* Categorías con SVG limpio */
         .seccion-categorias { max-width: 900px; margin: 0 auto; padding-top: var(--space-3); }
         .circulo-frente svg { width: 34px; height: 34px; stroke: #ffffff; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
         .circulocategoria:hover .circulo-interno { transform: rotateY(180deg); }
 
-        /* Botón buscar con SVG */
         #botonbuscar { display: inline-flex; align-items: center; justify-content: center; }
         #botonbuscar svg { width: 20px; height: 20px; stroke: #ffffff; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* CTA inferior */
         .cta { text-align: center; padding: var(--space-3) var(--space-3) var(--space-5); }
         .cta .botonaccion { display: inline-flex; align-items: center; gap: 10px; font-size: var(--text-lg); padding: 15px 36px; border-radius: var(--radius-pill); box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28); transition: transform .2s ease, box-shadow .2s ease; }
         .cta .botonaccion:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(217, 119, 6, 0.35); }
 
-        /* Navegación */
         .nav-auth-btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
         .btn-nav-login { padding: 8px 16px; border: 2px solid #fff; color: #fff; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
         .btn-nav-login:hover { background: #fff; color: var(--color-primary); }
@@ -65,8 +59,13 @@
             @else
                 <nav class="navegacion" style="display: flex; gap: 16px;">
                     <a href="{{ route('catalogo') }}" class="enlacenav">catálogo</a>
-                    <a href="{{ route('productos.index') }}" class="enlacenav">gestionar inventario</a>
-                    <a href="{{ route('productos.pdf') }}" class="enlacenav">reporte PDF</a>
+                    @if((int) Auth::user()->id_rol === 1)
+                        <a href="{{ route('admin.dashboard') }}" class="enlacenav">panel admin</a>
+                        <a href="{{ route('productos.index') }}" class="enlacenav">inventario</a>
+                    @elseif((int) Auth::user()->id_rol === 2)
+                        <a href="{{ route('productos.index') }}" class="enlacenav">gestionar inventario</a>
+                        <a href="{{ route('productos.pdf') }}" class="enlacenav">reporte PDF</a>
+                    @endif
                 </nav>
                 <div class="nav-auth-btns">
                     <form method="POST" action="{{ route('logout') }}" style="margin:0;">
@@ -144,7 +143,6 @@
         <p class="sub-seccion">Selecciona una sección para filtrar los productos frescos del día.</p>
 
         <nav class="barracategorias-circulos" aria-label="Categorías de productos">
-            <!-- 1. Frutas -->
             <a href="{{ route('catalogo', ['cat' => 1]) }}" class="circulocategoria" style="text-decoration:none;">
                 <div class="circulo-interno">
                     <div class="circulo-frente">
@@ -158,7 +156,6 @@
                 <span class="cat-label">frutas</span>
             </a>
 
-            <!-- 2. Verduras -->
             <a href="{{ route('catalogo', ['cat' => 2]) }}" class="circulocategoria" style="text-decoration:none;">
                 <div class="circulo-interno">
                     <div class="circulo-frente">
@@ -174,7 +171,6 @@
                 <span class="cat-label">verduras</span>
             </a>
 
-            <!-- 3. Lácteos -->
             <a href="{{ route('catalogo', ['cat' => 3]) }}" class="circulocategoria" style="text-decoration:none;">
                 <div class="circulo-interno">
                     <div class="circulo-frente">
@@ -189,7 +185,6 @@
                 <span class="cat-label">lácteos</span>
             </a>
 
-            <!-- 4. Tubérculos -->
             <a href="{{ route('catalogo', ['cat' => 4]) }}" class="circulocategoria" style="text-decoration:none;">
                 <div class="circulo-interno">
                     <div class="circulo-frente">
@@ -205,7 +200,6 @@
                 <span class="cat-label">tubérculos</span>
             </a>
 
-            <!-- 5. Hierbas -->
             <a href="{{ route('catalogo', ['cat' => 5]) }}" class="circulocategoria" style="text-decoration:none;">
                 <div class="circulo-interno">
                     <div class="circulo-frente">
