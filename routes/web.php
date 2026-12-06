@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\PasswordResetController;
 use App\Models\Producto;
 use App\Models\Categoria;
 use App\Models\LocalComercial;
@@ -160,3 +161,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/locales', [AuthController::class, 'adminStoreLocal'])->name('admin.locales.store');
     Route::patch('/admin/locales/{id}/vendedor', [AuthController::class, 'adminAsignarVendedor'])->name('admin.locales.vendedor');
 });
+
+Route::get('/recuperar-contrasena', [PasswordResetController::class, 'forgotForm'])->name('password.request');
+Route::post('/recuperar-contrasena', [PasswordResetController::class, 'sendResetLink'])->name('password.email');
+Route::get('/restablecer-contrasena/{token}', [PasswordResetController::class, 'resetForm'])->name('password.reset');
+Route::post('/restablecer-contrasena', [PasswordResetController::class, 'resetPassword'])->name('password.update');
