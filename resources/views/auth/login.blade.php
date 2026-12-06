@@ -275,6 +275,15 @@
                     </div>
 
                     <button type="submit" class="btn-submit">iniciar sesión</button>
+                    @if (session('status'))
+
+<div style="background:#e8f5e9; color:#1b5e20; padding:10px 12px; border-radius:8px; margin-bottom:12px; font-size:13px;">
+
+{{ session('status') }}
+
+</div>
+
+@endif
                 </form>
 
                 <div class="auth-links">
@@ -292,6 +301,7 @@
             input.type = esOculto ? 'text' : 'password';
             btn.style.color = esOculto ? '#1b4332' : '#6b7280';
         }
+        <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
     </script>
 </body>
 </html>

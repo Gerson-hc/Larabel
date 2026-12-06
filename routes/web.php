@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductoController;
+use App\Http\Controllers\VendedorController;
 use App\Models\Producto;
 use App\Models\Categoria;
 use App\Models\LocalComercial;
@@ -95,7 +96,7 @@ Route::get('/catalogo', function () {
 
         if ((int) $user->id_rol === 2) {
             $localIds = DB::table('local_comercial')
-                ->where('id_usuario', $user->id_usuario)
+                ->where('id_productor', $user->id_usuario)
                 ->pluck('id_local');
 
             $ventasLocal = DB::table('venta')
@@ -159,4 +160,18 @@ Route::middleware('auth')->group(function () {
     Route::patch('/admin/usuarios/{id}/estado', [AuthController::class, 'adminToggleEstado'])->name('admin.usuarios.estado');
     Route::post('/admin/locales', [AuthController::class, 'adminStoreLocal'])->name('admin.locales.store');
     Route::patch('/admin/locales/{id}/vendedor', [AuthController::class, 'adminAsignarVendedor'])->name('admin.locales.vendedor');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/vendedor/panel', [VendedorController::class, 'panel'])->name('vendedor.panel');
+    Route::patch('/vendedor/pedidos/{id}/estado', [VendedorController::class, 'cambiarEstadoPedido'])->name('vendedor.pedidos.estado');
+    Route::post('/vendedor/ventas/pos', [VendedorController::class, 'registrarVentaPos'])->name('vendedor.ventas.pos');
+    Route::patch('/vendedor/inventario/{idProducto}/stock', [VendedorController::class, 'ajustarStock'])->name('vendedor.inventario.stock');
+Route::get('/recuperar-password', [AuthController::class, 'mostrarRecuperarPassword'])
+    ->middleware('guest')
+    ->name('password.request');
+
+Route::post('/recuperar-password', [AuthController::class, 'actualizarPassword'])
+    ->middleware('guest')
+    ->name('password.update.custom');
 });

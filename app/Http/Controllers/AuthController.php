@@ -14,6 +14,42 @@ use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
+    public function mostrarRecuperarPassword()
+    {
+        return view('auth.recuperar-password');
+    }
+
+    public function actualizarPassword(Request $request)
+    {
+        $datos = $request->validate([
+            'correo'   => ['required', 'email'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ], [
+            'correo.required'    => 'Ingresa tu correo electrónico.',
+            'correo.email'       => 'El correo electrónico no es válido.',
+            'password.required'  => 'Ingresa tu nueva contraseña.',
+            'password.min'       => 'La contraseña debe tener al menos 6 caracteres.',
+            'password.confirmed' => 'Las contraseñas no coinciden.',
+        ]);
+
+        $usuario = DB::table('usuario')
+            ->where('correo', $datos['correo'])
+            ->first();
+
+        if (!$usuario) {
+            return back()->withErrors([
+                'correo' => 'No encontramos ninguna cuenta registrada con ese correo.',
+            ])->onlyInput('correo');
+        }
+
+        DB::table('usuario')
+            ->where('correo', $datos['correo'])
+            ->update([
+                'password' => Hash::make($datos['password']),
+            ]);
+
+        return redirect('/login')->with('status', 'Contraseña actualizada correctamente. Ya puedes iniciar sesión.');
+    }
     public function showLogin()
     {
         return view('auth.login');
