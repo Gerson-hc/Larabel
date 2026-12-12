@@ -308,7 +308,6 @@
             input.type = esOculto ? 'text' : 'password';
             btn.style.color = esOculto ? '#1b4332' : '#6b7280';
         }
-        <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
     </script>
 </body>
 </html>

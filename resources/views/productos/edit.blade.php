@@ -10,7 +10,7 @@
         <label>Local Comercial</label>
         <select name="id_local" required>
             @foreach($locales as $l)
-                <option value="{{ $l->id_local }}" {{ $producto->id_local == $l->id_local ? 'selected' : '' }}>
+                <option value="{{ $l->id_local }}" {{ old('id_local', $producto->id_local) == $l->id_local ? 'selected' : '' }}>
                     {{ $l->codigo }} - {{ $l->nombre }}
                 </option>
             @endforeach
@@ -20,7 +20,7 @@
         <label>Categoría</label>
         <select name="id_categoria" required>
             @foreach($categorias as $c)
-                <option value="{{ $c->id_categoria }}" {{ $producto->id_categoria == $c->id_categoria ? 'selected' : '' }}>
+                <option value="{{ $c->id_categoria }}" {{ old('id_categoria', $producto->id_categoria) == $c->id_categoria ? 'selected' : '' }}>
                     {{ $c->nombre }}
                 </option>
             @endforeach
@@ -28,33 +28,33 @@
     </div>
     <div class="form-group">
         <label>Nombre</label>
-        <input type="text" name="nombre" value="{{ $producto->nombre }}" required>
+        <input type="text" name="nombre" value="{{ old('nombre', $producto->nombre) }}" required>
     </div>
     <div class="form-group">
         <label>Descripción</label>
-        <textarea name="descripcion" rows="2">{{ $producto->descripcion }}</textarea>
+        <textarea name="descripcion" rows="2">{{ old('descripcion', $producto->descripcion) }}</textarea>
     </div>
     <div class="form-group">
         <label>Unidad de Medida</label>
-        <input type="text" name="unidad_medida" value="{{ $producto->unidad_medida }}" required>
+        <input type="text" name="unidad_medida" value="{{ old('unidad_medida', $producto->unidad_medida) }}" required>
     </div>
     <div class="form-group">
         <label>Precio ($ COP)</label>
-        <input type="number" step="0.01" name="precio" value="{{ $producto->precio }}" min="0" required>
+        <input type="number" step="0.01" name="precio" value="{{ old('precio', $producto->precio) }}" min="0" required>
     </div>
     <div class="form-group">
         <label>Existencias Actuales</label>
-        <input type="number" step="0.01" name="cantidad" value="{{ $producto->inventario->cantidad ?? 0 }}" min="0" required>
+        <input type="number" step="0.01" name="cantidad" value="{{ old('cantidad', $producto->inventario->cantidad ?? 0) }}" min="0" required>
     </div>
     <div class="form-group">
         <label>Stock Mínimo</label>
-        <input type="number" step="0.01" name="stock_minimo" value="{{ $producto->inventario->stock_minimo ?? 0 }}" min="0" required>
+        <input type="number" step="0.01" name="stock_minimo" value="{{ old('stock_minimo', $producto->inventario->stock_minimo ?? 0) }}" min="0" required>
     </div>
     <div class="form-group">
         <label>Estado en Catálogo</label>
         <select name="activo">
-            <option value="1" {{ $producto->activo == 1 ? 'selected' : '' }}>Activo</option>
-            <option value="0" {{ $producto->activo == 0 ? 'selected' : '' }}>Inactivo (Dar de baja)</option>
+            <option value="1" {{ old('activo', $producto->activo) == 1 ? 'selected' : '' }}>Activo</option>
+            <option value="0" {{ old('activo', $producto->activo) == 0 ? 'selected' : '' }}>Inactivo (Dar de baja)</option>
         </select>
     </div>
     <button type="submit" class="btn btn-primary">Actualizar</button>

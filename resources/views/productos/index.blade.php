@@ -73,7 +73,7 @@
                         <tbody>
                             @forelse($productos as $p)
                                 @php
-                                    $cant = $p->inventario->cantidad_disponible ?? 0;
+                                    $cant = $p->inventario->cantidad ?? 0;
                                     $min = $p->inventario->stock_minimo ?? 5;
                                 @endphp
                                 <tr class="fila-prod" data-nombre="{{ mb_strtolower($p->nombre) }}">
